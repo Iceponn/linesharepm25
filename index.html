@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE Flex Message Preview - PM 2.5</title>
+    <style>
+        :root {
+            --line-bg: #eaeef1;
+            --bubble-bg: #ffffff;
+            --primary-red: #D31145;
+            --text-main: #000000;
+        }
+
+        body {
+            background-color: var(--line-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Carousel Container */
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            max-width: 100%;
+            padding-bottom: 10px;
+            scrollbar-width: none; /* Hide scrollbar for Firefox */
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for Chrome/Safari */
+        }
+
+        /* Bubble Style */
+        .bubble {
+            background: var(--bubble-bg);
+            border-radius: 20px;
+            width: 300px;
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Hero Section */
+        .hero-img {
+            width: 100%;
+            aspect-ratio: 16 / 9; /* Set in JSON */
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Body Section */
+        .body-box {
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .avatar-container {
+            width: 72px;
+            height: 72px;
+            border-radius: 100px; /* CornerRadius: 100px */
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-text {
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .description-text {
+            font-size: 15px;
+            margin-top: 12px; /* Mimics offsetTop: lg */
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 0 20px 20px 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red); /* Color: #D31145 */
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            font-size: 14px;
+        }
+
+        /* Second Bubble - Full Image */
+        .bubble-image-only {
+            padding: 0;
+            display: flex;
+        }
+
+        .bubble-full-img {
+            width: 100%;
+            aspect-ratio: 3 / 4; /* Set in JSON */
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+ 
+  <style>
+ 
+  
+ 
+#lineShareFAB {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+ 
+  background: #06C755;
+  color: white;
+  border: none;
+  border-radius: 999px;
+ 
+  padding: 14px 18px;
+  font-size: 20px;
+  font-weight: bold;
+ 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+ 
+  transition: all 0.2s ease;
+}
+ 
+#lineShareFAB:hover {
+  transform: scale(1.05);
+}
+ 
+ 
+  </style>
+ 
+  <script>
+ 
+  const LIFF_ID = "2008366647-JBnX0Tky";
+ 
+ 
+  async function init() {
+ 
+    await liff.init({ liffId: LIFF_ID });
+// alert(liff.isApiAvailable('shareTargetPicker'));
+ 
+    if (!liff.isLoggedIn()) {
+ 
+      liff.login();
+                   //alert("login");
+ 
+    }
+ 
+  }
+ 
+ 
+  function getQueryParams() {
+ 
+    const params = new URLSearchParams(window.location.search);
+ 
+    return params.toString(); // return full query string
+ 
+  }
+ 
+ 
+  async function shareFlex() {
+ 
+    const query = getQueryParams();
+ 
+ 
+    // 👉 Your CTA destination (append params here)
+ 
+    const targetUrl = "https://liff.line.me/2008717560-aJaTS7xt?" + query;
+ 
+const captionValue = document.getElementById("form-text-2075798966").value;
+ 
+// alert("prep");
+ 
+    const profile = await liff.getProfile();
+//alert(profile.pictureUrl);
+const flexMessage = {
+  type: "flex",
+  altText: "PM 2.5 ภัยเงียบที่ต้องระวัง",
+  contents:
+  {
+  type: "carousel",
+  contents: [
+    {
+      type: "bubble",
+      hero: {
+        type: "image",
+        url: "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_2.png",
+        size: "full",
+        aspectRatio: "16:9",
+        aspectMode: "cover",
+        action: {
+          type: "uri",
+          uri: targetUrl
+        }
+      },
+      body: {
+        type: "box",
+        layout: "horizontal",
+        contents: [
+          {
+            type: "box",
+            layout: "vertical",
+            contents: [
+              {
+                type: "image",
+                url: profile.pictureUrl,
+                aspectMode: "cover",
+                size: "full"
+              }
+            ],
+            cornerRadius: "100px",
+            width: "72px",
+            height: "72px"
+          },
+          {
+            type: "box",
+            layout: "vertical",
+            contents: [
+              {
+                type: "text",
+                contents: [
+                  {
+                    type: "span",
+                    text: profile.displayName,
+                    weight: "bold",
+                    color: "#000000"
+                  },
+                  {
+                    type: "span",
+                    text: "     "
+                  }
+                ],
+                size: "sm",
+                wrap: true
+              },
+              {
+                type: "text",
+                text: captionValue,
+                contents: [],
+                wrap: true,
+                size: "md",
+                offsetTop: "lg"
+              }
+            ]
+          }
+        ],
+        spacing: "xl",
+        paddingAll: "20px"
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        contents: [
+          {
+            type: "button",
+            action: {
+              type: "uri",
+              label: "อ่านบทความเพิ่มเติม",
+              uri: targetUrl
+            },
+            style: "primary",
+            offsetTop: "none",
+            offsetBottom: "none",
+            offsetStart: "none",
+            offsetEnd: "none",
+            margin: "none",
+            color: "#D31145"
+          }
+        ]
+      }
+    },
+    {
+      type: "bubble",
+      body: {
+        type: "box",
+        layout: "vertical",
+        contents: [
+          {
+            type: "image",
+            url: "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_1.png",
+            size: "full",
+            aspectMode: "cover",
+            aspectRatio: "3:4",
+            gravity: "top"
+          }
+        ],
+        paddingAll: "0px"
+      }
+    }
+  ]
+}
+};
+ 
+    try {
+ 
+      if (liff.isApiAvailable('shareTargetPicker')) {
+ 
+        await liff.shareTargetPicker([flexMessage]);
+ 
+      } else {
+ 
+        alert("ShareTargetPicker not supported");
+ 
+      }
+ 
+    } catch (err) {
+ 
+      console.error(err);
+ 
+      alert("Share failed");
+ 
+    }
+ 
+  }
+ 
+ 
+  init();
+ 
+</script>
+ 
+<button id="lineShareFAB" onclick="shareFlex()">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" width="20" style="vertical-align:middle;margin-right:6px;">
+  แชร์ให้ลูกค้า
+</button>
+    <div class="carousel-container">
+        
+        <div class="bubble">
+            <a href="https://line.me/" target="_blank">
+                <img src="https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_2.png" class="hero-img" alt="PM2.5 Warning">
+            </a>
+            <div class="body-box">
+                <div class="avatar-container">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2037/2037844.png" class="avatar-img" alt="Avatar">
+                </div>
+                <div class="content-box">
+                    <span class="title-text">Agent name</span>
+                    <div class="description-text">ช่วงนี้ฝุ่น PM2.5 กลับมารุนแรงอีกแล้ว มาเตรียมความพร้อมรับมือไปพร้อมกันเลย</div>
+                </div>
+            </div>
+            <div class="footer">
+                <a href="http://linecorp.com/" target="_blank" class="btn-primary">อ่านบทความเพิ่มเติม</a>
+            </div>
+        </div>
+
+        <div class="bubble">
+            <div class="bubble-image-only">
+                <img src="https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_1.png" class="bubble-full-img" alt="PM2.5 Preparation Guide">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
