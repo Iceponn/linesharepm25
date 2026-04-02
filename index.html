@@ -212,115 +212,115 @@ const captionValue = document.getElementById("form-text-2075798966").value;
 const flexMessage = {
   type: "flex",
   altText: "PM 2.5 ภัยเงียบที่ต้องระวัง",
-  contents:
-  {
-  type: "carousel",
-  contents: [
+  contents: 
+{
+  "type": "carousel",
+  "contents": [
     {
-      type: "bubble",
-      hero: {
-        type: "image",
-        url: "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_2.png",
-        size: "full",
-        aspectRatio: "16:9",
-        aspectMode: "cover",
-        action: {
-          type: "uri",
-          uri: targetUrl
+      "type": "bubble",
+      "hero": {
+        "type": "image",
+        "url": "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_2.png",
+        "size": "full",
+        "aspectRatio": "16:9",
+        "aspectMode": "cover",
+        "action": {
+          "type": "uri",
+          "uri": "https://aiaplusth.go.link/privilege?adj_t=1ycvmbut&adj_fallback=https%3A%2F%2Fwww.aia.co.th%2Fth%2Fhelp-support%2Faia-plus&adj_redirect_macos=https%3A%2F%2Fwww.aia.co.th%2Fth%2Fhelp-support%2Faia-plus"
         }
       },
-      body: {
-        type: "box",
-        layout: "horizontal",
-        contents: [
+      "body": {
+        "type": "box",
+        "layout": "horizontal",
+        "contents": [
           {
-            type: "box",
-            layout: "vertical",
-            contents: [
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
               {
-                type: "image",
-                url: profile.pictureUrl,
-                aspectMode: "cover",
-                size: "full"
+                "type": "image",
+                "url": profile.pictureUrl,
+                "aspectMode": "cover",
+                "size": "full"
               }
             ],
-            cornerRadius: "100px",
-            width: "72px",
-            height: "72px"
+            "cornerRadius": "100px",
+            "width": "72px",
+            "height": "72px"
           },
           {
-            type: "box",
-            layout: "vertical",
-            contents: [
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
               {
-                type: "text",
-                contents: [
+                "type": "text",
+                "contents": [
                   {
-                    type: "span",
-                    text: profile.displayName,
-                    weight: "bold",
-                    color: "#000000"
+                    "type": "span",
+                    "text": profile.displayName,
+                    "weight": "bold",
+                    "color": "#000000"
                   },
                   {
-                    type: "span",
-                    text: "     "
+                    "type": "span",
+                    "text": "     "
                   }
                 ],
-                size: "sm",
-                wrap: true
+                "size": "sm",
+                "wrap": true
               },
               {
-                type: "text",
-                text: captionValue,
-                contents: [],
-                wrap: true,
-                size: "md",
-                offsetTop: "lg"
+                "type": "text",
+                "text": "ช่วงนี้ฝุ่น PM2.5 กลับมารุนแรงอีกแล้ว มาเตรียมความพร้อมรับมือไปพร้อมกันเลย",
+                "contents": [],
+                "wrap": true,
+                "size": "md",
+                "offsetTop": "lg"
               }
             ]
           }
         ],
-        spacing: "xl",
-        paddingAll: "20px"
+        "spacing": "xl",
+        "paddingAll": "20px"
       },
-      footer: {
-        type: "box",
-        layout: "vertical",
-        contents: [
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
           {
-            type: "button",
-            action: {
-              type: "uri",
-              label: "อ่านบทความเพิ่มเติม",
-              uri: "https://bit.ly/41E35em"
+            "type": "button",
+            "action": {
+              "type": "uri",
+              "label": "อ่านบทความเพิ่มเติม",
+              "uri": "https://aiaplusth.go.link/privilege?adj_t=1ycvmbut&adj_fallback=https%3A%2F%2Fwww.aia.co.th%2Fth%2Fhelp-support%2Faia-plus&adj_redirect_macos=https%3A%2F%2Fwww.aia.co.th%2Fth%2Fhelp-support%2Faia-plus"
             },
-            style: "primary",
-            offsetTop: "none",
-            offsetBottom: "none",
-            offsetStart: "none",
-            offsetEnd: "none",
-            margin: "none",
-            color: "#D31145"
+            "style": "primary",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "offsetStart": "none",
+            "offsetEnd": "none",
+            "margin": "none",
+            "color": "#D31145"
           }
         ]
       }
     },
     {
-      type: "bubble",
-      body: {
-        type: "box",
-        layout: "vertical",
-        contents: [
+      "type": "bubble",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
           {
-            type: "image",
-            url: "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_1.png",
-            size: "full",
-            aspectMode: "cover",
-            aspectRatio: "3:4",
-            gravity: "top"
+            "type": "image",
+            "url": "https://www.aia.co.th/content/dam/th-wise/images/th/LINE/PM25_1.png",
+            "size": "full",
+            "aspectMode": "cover",
+            "aspectRatio": "3:4",
+            "gravity": "top"
           }
         ],
-        paddingAll: "0px"
+        "paddingAll": "0px"
       }
     }
   ]
